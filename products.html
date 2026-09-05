@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products | Smart Cart AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="logo">
+            🛒 Smart Cart <span>AI</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="#">Recommendations</a>
+            <a href="#">About</a>
+        </nav>
+
+        <button class="cart-btn" id="cart-button">
+         🛒 Cart <span id="cart-count">0</span>
+        </button>
+
+    </header>
+
+
+    <!-- Products Page -->
+
+    <main class="products-page">
+
+        <section class="products-header">
+
+            <p class="tagline">SMART SHOPPING</p>
+
+            <h1>Find what you need.</h1>
+
+            <p>
+                Explore products selected to match your needs,
+                preferences and budget.
+            </p>
+
+        </section>
+
+
+        <!-- Search -->
+
+        <section class="search-section">
+
+            <input
+                type="text"
+                id="search-input"
+                placeholder="🔍 Search for products..."
+            >
+
+        </section>
+
+
+        <!-- Categories -->
+
+        <section class="categories">
+
+            <button class="category-btn active" data-category="All">
+                All
+            </button>
+
+            <button class="category-btn" data-category="Electronics">
+                🎧 Electronics
+            </button>
+
+            <button class="category-btn" data-category="Computers">
+                💻 Computers
+            </button>
+
+            <button class="category-btn" data-category="Mobiles">
+                📱 Mobiles
+            </button>
+
+            <button class="category-btn" data-category="Accessories">
+                ⌨️ Accessories
+            </button>
+
+            <button class="category-btn" data-category="Home">
+                🏠 Home
+            </button>
+
+        </section>
+
+
+        <!-- Product Grid -->
+
+        <section class="product-grid" id="product-grid">
+
+            <!-- Product 1 -->
+
+            <div class="product-card" data-category="Electronics">
+
+                <div class="product-image">
+                    🎧
+                </div>
+
+                <div class="product-details">
+
+                    <span class="product-category">
+                        Electronics
+                    </span>
+
+                    <h3>Wireless Headphones</h3>
+
+                    <p class="rating">
+                        ⭐ 4.6
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>₹1,499</strong>
+
+                        <button class="add-btn">
+                            + Add
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 2 -->
+
+            <div class="product-card" data-category="Computers">
+
+                <div class="product-image">
+                    ⌨️
+                </div>
+
+                <div class="product-details">
+
+                    <span class="product-category">
+                        Computers
+                    </span>
+
+                    <h3>Mechanical Keyboard</h3>
+
+                    <p class="rating">
+                        ⭐ 4.7
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>₹2,299</strong>
+
+                        <button class="add-btn">
+                            + Add
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 3 -->
+
+            <div class="product-card" data-category="Mobiles">
+
+                <div class="product-image">
+                    📱
+                </div>
+
+                <div class="product-details">
+
+                    <span class="product-category">
+                        Mobiles
+                    </span>
+
+                    <h3>Smartphone</h3>
+
+                    <p class="rating">
+                        ⭐ 4.5
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>₹14,999</strong>
+
+                        <button class="add-btn">
+                            + Add
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 4 -->
+
+            <div class="product-card" data-category="Accessories">
+
+                <div class="product-image">
+                    🖱️
+                </div>
+
+                <div class="product-details">
+
+                    <span class="product-category">
+                        Accessories
+                    </span>
+
+                    <h3>Wireless Mouse</h3>
+
+                    <p class="rating">
+                        ⭐ 4.4
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>₹799</strong>
+
+                        <button class="add-btn">
+                            + Add
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 5 -->
+
+            <div class="product-card" data-category="Home">
+
+                <div class="product-image">
+                    💡
+                </div>
+
+                <div class="product-details">
+
+                    <span class="product-category">
+                        Home
+                    </span>
+
+                    <h3>Smart LED Lamp</h3>
+
+                    <p class="rating">
+                        ⭐ 4.3
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>₹1,199</strong>
+
+                        <button class="add-btn">
+                            + Add
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 6 -->
+
+            <div class="product-card" data-category="Electronics">
+
+                <div class="product-image">
+                    🔊
+                </div>
+
+                <div class="product-details">
+
+                    <span class="product-category">
+                        Electronics
+                    </span>
+
+                    <h3>Bluetooth Speaker</h3>
+
+                    <p class="rating">
+                        ⭐ 4.6
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>₹1,799</strong>
+
+                        <button class="add-btn">
+                            + Add
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="logo">
+            🛒 Smart Cart <span>AI</span>
+        </div>
+
+        <p>
+            AI-powered shopping assistant • Built with ❤️
+        </p>
+
+    </footer>
+
+<!-- Cart Panel -->
+
+<div class="cart-overlay" id="cart-overlay">
+
+    <div class="cart-panel">
+
+        <div class="cart-header">
+            <h2>🛒 Your Cart</h2>
+
+            <button class="close-cart" id="close-cart">
+                ✕
+            </button>
+        </div>
+
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will appear here -->
+        </div>
+
+        <div class="cart-footer">
+
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cart-total">₹0</strong>
+            </div>
+
+            <button class="checkout-btn" onclick="window.location.href='checkout.html'">
+                  Proceed to Checkout →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+    <script src="script.js"></script>
+
+</body>
+</html>

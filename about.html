@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | Smart Cart AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="logo">
+            🛒 <span>Smart Cart <strong>AI</strong></span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="about.html" class="active">About</a>
+        </nav>
+
+        <button id="cart-button" class="cart-btn">
+            🛒 Cart <span id="cart-count">0</span>
+        </button>
+
+    </header>
+
+
+    <!-- About Hero -->
+    <section class="about-hero">
+
+        <p class="small-heading">💜 SMARTER SHOPPING</p>
+
+        <h1>
+            About <span>Smart Cart AI</span>
+        </h1>
+
+        <p>
+            Making online shopping simpler, smarter,
+            and more personalized with AI-powered
+            recommendations.
+        </p>
+
+    </section>
+
+
+    <!-- About Content -->
+    <section class="about-container">
+
+        <div class="about-card">
+
+            <div class="about-icon">🛒</div>
+
+            <h2>What is Smart Cart AI?</h2>
+
+            <p>
+                Smart Cart AI is a smart shopping platform designed
+                to help users discover products based on their needs,
+                preferences, and budget.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-icon">🤖</div>
+
+            <h2>AI-Powered Recommendations</h2>
+
+            <p>
+                Our recommendation system helps users find suitable
+                products by considering their selected category
+                and budget.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-icon">💰</div>
+
+            <h2>Shop Within Your Budget</h2>
+
+            <p>
+                Smart Cart AI helps you discover products that fit
+                your budget, making it easier to compare options
+                and make confident shopping decisions.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Mission -->
+    <section class="mission-section">
+
+        <div class="mission-card">
+
+            <p class="small-heading">✨ OUR MISSION</p>
+
+            <h2>
+                Shop smarter.<br>
+                Spend better.
+            </h2>
+
+            <p>
+                We aim to make online shopping more convenient by
+                combining technology, personalization, and
+                intelligent recommendations in one simple platform.
+            </p>
+
+        </div>
+
+        </section>
+
+
+    <!-- Cart Panel -->
+    <div id="cart-overlay" class="cart-overlay">
+
+        <div class="cart-panel">
+
+            <div class="cart-header">
+                <h2>🛒 Your Cart</h2>
+                <button id="close-cart">✕</button>
+            </div>
+
+            <div id="cart-items">
+                <!-- Cart products will appear here -->
+            </div>
+
+            <div class="cart-footer">
+                <h3>Total: <span id="cart-total">₹0</span></h3>
+
+                <button
+                    class="primary-btn"
+                    onclick="window.location.href='checkout.html'">
+                    Proceed to Checkout →
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

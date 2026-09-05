@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Cart AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            🛒 Smart Cart <span>AI</span>
+        </div>
+
+        <nav>
+             <a href="index.html" class="active">Home</a>
+             <a href="products.html">Products</a>
+             <a href="recommendations.html">Recommendations</a>
+             <a href="about.html">About</a>
+        </nav>
+<button id="cart-button" class="cart-btn">
+    🛒 Cart <span id="cart-count">0</span>
+</button>
+<button onclick="showAuditTrail()">🤖 AI Audit Trail</button>
+        
+    </header>
+
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+                <p class="tagline">🧠 SMARTER SHOPPING STARTS HERE</p>
+
+                <h1>
+                    Shop Smarter.<br>
+                    Spend Better.
+                </h1>
+
+                <p class="hero-text">
+                    Smart Cart AI helps you discover the right products,
+                    stay within your budget, and make smarter shopping
+                    decisions with AI-powered recommendations.
+                </p>
+
+                <div class="hero-buttons">
+    <button class="primary-btn" onclick="window.location.href='products.html'">
+        Start Shopping →
+    </button>
+
+    <button class="secondary-btn">
+        Explore AI
+    </button>
+</div>
+            </div>
+
+
+            <!-- Smart Cart Preview -->
+            <div class="cart-preview">
+
+                <div class="preview-header">
+                    <span>🤖</span>
+                    <div>
+                        <h3>Smart Recommendations</h3>
+                        <p>Personalized for you</p>
+                    </div>
+                </div>
+
+                <div class="recommendation">
+                    <div class="product-icon">🎧</div>
+
+                    <div class="product-info">
+                        <h4>Wireless Headphones</h4>
+                        <p>⭐ 4.6 &nbsp; • &nbsp; ₹1,499</p>
+                    </div>
+
+                    <button>+</button>
+                </div>
+
+                <div class="recommendation">
+                    <div class="product-icon">⌨️</div>
+
+                    <div class="product-info">
+                        <h4>Mechanical Keyboard</h4>
+                        <p>⭐ 4.7 &nbsp; • &nbsp; ₹2,299</p>
+                    </div>
+
+                    <button>+</button>
+                </div>
+
+                <div class="budget-box">
+                    <div>
+                        <span>Your Budget</span>
+                        <strong>₹5,000</strong>
+                    </div>
+
+                    <div>
+                        <span>Remaining</span>
+                        <strong>₹1,202</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features -->
+        <section class="features">
+
+            <div class="section-heading">
+                <p class="tagline">WHY SMART CART?</p>
+                <h2>Shopping, but smarter.</h2>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Recommendations</h3>
+                    <p>
+                        Get personalized product suggestions based on
+                        your preferences and shopping behavior.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Budget Friendly</h3>
+                    <p>
+                        Set your budget and discover products that
+                        fit your spending limit.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🛍️</div>
+                    <h3>Smart Shopping</h3>
+                    <p>
+                        Compare products and make better purchasing
+                        decisions from one place.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Call To Action -->
+        <section class="cta">
+
+            <div>
+                <p class="tagline">READY TO SHOP?</p>
+
+                <h2>
+                    Let AI help you<br>
+                    shop smarter.
+                </h2>
+
+                <p>
+                    Discover products that match your needs,
+                    preferences and budget.
+                </p>
+
+                <button class="primary-btn" onclick="window.location.href='products.html'">
+                    Explore Products →
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+     <!-- Cart Panel -->
+<div id="cart-overlay" class="cart-overlay">
+
+    <div class="cart-panel">
+
+        <div class="cart-header">
+            <h2>🛒 Your Cart</h2>
+            <button id="close-cart">✕</button>
+        </div>
+
+        <div id="cart-items">
+            <!-- Cart products will appear here -->
+        </div>
+
+        <div class="cart-footer">
+            <h3>Total: <span id="cart-total">₹0</span></h3>
+        </div>
+
+    </div>
+
+</div>
+    <footer>
+        <div class="logo">
+            🛒 Smart Cart <span>AI</span>
+        </div>
+
+        <p>
+            AI-powered shopping assistant • Built with ❤️
+        </p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
