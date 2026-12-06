@@ -294,6 +294,7 @@ function displayCart() {
         `;
 
         cartTotal.textContent = "₹0";
+        updateBudgetTracker(0);
 
         return;
     }
@@ -360,6 +361,7 @@ function displayCart() {
 
     cartTotal.textContent =
         "₹" + total.toLocaleString("en-IN");
+        updateBudgetTracker(total);
 }
 
 
@@ -495,7 +497,7 @@ const placeOrderButton =
 const checkoutForm =
     document.getElementById("checkout-form");
 
-if (checkoutForm && placeOrderButton) {
+ if (checkoutForm && placeOrderButton) {
     checkoutForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
@@ -507,18 +509,15 @@ if (checkoutForm && placeOrderButton) {
         const formData = new FormData(checkoutForm);
 
         try {
-            const totalAmount = cart.reduce(
-                (total, item) => total + Number(item.price) * item.quantity,
-                0
-            );
-
-            const response = await fetch("http://localhost:5000/create-order", {
+            // Send WHAT is in the cart; the server works out the price.
+            const response = await fetch("/create-order", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    amount: totalAmount
+                    items: cart.map(item => ({
+                        name: item.name,
+                        quantity: item.quantity
+                    }))
                 })
             });
 
@@ -529,47 +528,76 @@ if (checkoutForm && placeOrderButton) {
             }
 
             const options = {
-                key: "rzp_test_TXugIy0cGjkGUB",
+                key: order.keyId,
                 amount: order.amount,
-                currency: "INR",
+                currency: order.currency,
                 name: "Smart Cart AI",
                 description: "Smart Cart AI Test Payment",
                 order_id: order.id,
 
-                handler: function(response) {
-                    addAuditLog(
-    "Payment Successful",
-    "Razorpay test payment completed successfully"
-);
-                    alert("🎉 Test payment successful!");
+                handler: async function(paymentResponse) {
+                    try {
+                        const verifyResponse = await fetch("/verify-payment", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                razorpay_order_id: paymentResponse.razorpay_order_id,
+                                razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                                razorpay_signature: paymentResponse.razorpay_signature
+                            })
+                        });
 
-                    localStorage.removeItem("smartCart");
-                    cart = [];
-                    updateCartCount();
+                        const result = await verifyResponse.json();
 
-                    window.location.href = "index.html";
+                        if (!verifyResponse.ok || !result.verified) {
+                            throw new Error("Verification failed");
+                        }
+
+                        addAuditLog(
+                            "Payment Verified",
+                            "Razorpay signature verified for payment " +
+                            paymentResponse.razorpay_payment_id
+                        );
+
+                        alert("🎉 Payment verified. Thank you for your order!");
+
+                        localStorage.removeItem("smartCart");
+                        cart = [];
+                        updateCartCount();
+
+                        window.location.href = "index.html";
+
+                    } catch (verifyError) {
+                        console.error(verifyError);
+
+                        addAuditLog(
+                            "Verification Failed",
+                            "Payment could not be verified. Cart was kept."
+                        );
+
+                        alert("⚠️ We could not verify your payment. Your cart was not cleared.");
+                    }
                 },
 
                 prefill: {
-                    name: formData.get("name") || "",
-                    email: formData.get("email") || ""
-                },
+    name: formData.get("name") || "",
+    email: formData.get("email") || "",
+    contact: formData.get("contact") || ""
+},
 
-                theme: {
-                    color: "#111827"
-                }
+                theme: { color: "#111827" }
             };
+
             const razorpay = new Razorpay(options);
 
             razorpay.on("payment.failed", function() {
+                addAuditLog(
+                    "Payment Failed",
+                    "Razorpay payment failed. Customer can try again."
+                );
 
-    addAuditLog(
-        "Payment Failed",
-        "Razorpay payment failed. Customer can try again."
-    );
-
-    alert("❌ Payment failed. Please try again.");
-});
+                alert("❌ Payment failed. Please try again.");
+            });
 
             razorpay.open();
 
@@ -749,19 +777,17 @@ function getRecommendations() {
     const recommendations =
         matchingProducts.map(product => {
 
-            const budgetScore =
-                Math.min(
-                    (product.price / budget) * 100,
-                    100
-                );
-
+                        // Rating matters most; unspent budget is a smaller bonus.
             const ratingScore =
                 (product.rating / 5) * 100;
 
+            const savingsScore =
+                (1 - product.price / budget) * 100;
+
             const matchScore =
                 Math.round(
-                    (budgetScore * 0.4) +
-                    (ratingScore * 0.6)
+                    (ratingScore * 0.7) +
+                    (savingsScore * 0.3)
                 );
 
 
@@ -1144,3 +1170,75 @@ function closeAuditTrail() {
     }
 }
 updateCartCount();
+
+
+// ===============================
+// BUDGET TRACKER (CART)
+// ===============================
+
+function updateBudgetTracker(total) {
+
+    const footer = document.querySelector(".cart-footer");
+
+    if (!footer) return;
+
+    let tracker = document.getElementById("budget-tracker");
+
+    if (!tracker) {
+        tracker = document.createElement("div");
+        tracker.id = "budget-tracker";
+        footer.parentNode.insertBefore(tracker, footer);
+    }
+
+    const budget = Number(localStorage.getItem("smartCartBudget")) || 0;
+
+    let percent = 0;
+    let state = "ok";
+    let status = "";
+
+    if (budget > 0) {
+
+        percent = Math.min(Math.round((total / budget) * 100), 100);
+
+        const left = budget - total;
+
+        if (left < 0) {
+            state = "over";
+            status = "⚠️ Over budget by ₹" + Math.abs(left).toLocaleString("en-IN");
+        } else if (percent >= 80) {
+            state = "warn";
+            status = "Almost there: ₹" + left.toLocaleString("en-IN") + " left";
+        } else {
+            status = "₹" + left.toLocaleString("en-IN") + " left of your budget";
+        }
+    }
+
+    tracker.innerHTML = `
+        <label for="budget-input">💰 Your budget (₹)</label>
+
+        <input
+            id="budget-input"
+            type="number"
+            min="0"
+            placeholder="e.g. 5000"
+            value="${budget || ""}"
+        >
+
+        ${budget > 0 ? `
+            <div class="budget-bar">
+                <div class="budget-fill ${state}" style="width:${percent}%"></div>
+            </div>
+            <p class="budget-status ${state}">${status}</p>
+        ` : ""}
+    `;
+
+    document.getElementById("budget-input").addEventListener("change", function () {
+
+        localStorage.setItem(
+            "smartCartBudget",
+            Math.max(0, Number(this.value) || 0)
+        );
+
+        displayCart();
+    });
+}

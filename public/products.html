@@ -21,8 +21,8 @@
         <nav>
             <a href="index.html">Home</a>
             <a href="products.html" class="active">Products</a>
-            <a href="#">Recommendations</a>
-            <a href="#">About</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="about.html">About</a>
         </nav>
 
         <button class="cart-btn" id="cart-button">
@@ -344,17 +344,14 @@
             <!-- Cart items will appear here -->
         </div>
 
-        <div class="cart-footer">
+                <div class="cart-footer">
+            <h3>Total: <span id="cart-total">₹0</span></h3>
 
-            <div class="cart-total">
-                <span>Total</span>
-                <strong id="cart-total">₹0</strong>
-            </div>
-
-            <button class="checkout-btn" onclick="window.location.href='checkout.html'">
-                  Proceed to Checkout →
+            <button
+                class="primary-btn"
+                onclick="window.location.href='checkout.html'">
+                Proceed to Checkout →
             </button>
-
         </div>
 
     </div>

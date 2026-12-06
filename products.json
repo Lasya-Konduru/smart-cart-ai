@@ -1,0 +1,8 @@
+[
+  { "id": 1, "name": "Wireless Headphones", "category": "electronics", "price": 1499,  "rating": 4.6, "icon": "🎧" },
+  { "id": 2, "name": "Mechanical Keyboard", "category": "computers",   "price": 2299,  "rating": 4.7, "icon": "⌨️" },
+  { "id": 3, "name": "Smartphone",          "category": "mobiles",     "price": 14999, "rating": 4.5, "icon": "📱" },
+  { "id": 4, "name": "Wireless Mouse",      "category": "accessories", "price": 799,   "rating": 4.4, "icon": "🖱️" },
+  { "id": 5, "name": "Smart LED Lamp",      "category": "home",        "price": 1199,  "rating": 4.3, "icon": "💡" },
+  { "id": 6, "name": "Bluetooth Speaker",   "category": "electronics", "price": 1799,  "rating": 4.6, "icon": "🔊" }
+]

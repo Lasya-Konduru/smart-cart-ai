@@ -1219,7 +1219,8 @@ footer p {
 
 .recommendation-hero h1 span {
     background: linear-gradient(90deg, #6c4cff, #927cff);
-    -webkit-background-clip: text;
+        -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -1518,3 +1519,59 @@ footer p {
     background: #e5e7eb;
     color: #111827;
 }
+
+/* ================================
+   BUDGET TRACKER
+   ================================ */
+
+#budget-tracker {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f6f5ff;
+    border: 1px solid #e3defd;
+    border-radius: 12px;
+}
+
+#budget-tracker label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #303446;
+}
+
+#budget-tracker input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dedfea;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.budget-bar {
+    height: 10px;
+    margin-top: 12px;
+    background: #e8e9f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.budget-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.budget-fill.ok   { background: #22a06b; }
+.budget-fill.warn { background: #f59e0b; }
+.budget-fill.over { background: #dc2626; }
+
+.budget-status {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.budget-status.ok   { color: #22a06b; }
+.budget-status.warn { color: #b45309; }
+.budget-status.over { color: #dc2626; }
